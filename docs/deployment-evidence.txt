@@ -1,0 +1,129 @@
+=== VERIFIED DEPLOYMENT ===
+Thu Dec 10 12:37:15 PM UTC 2026
+arn:aws:sts::REDACTED_ACCOUNT_ID:assumed-role/c31-lab-execution/c31-deploy
+[
+    {
+        "ID": "vpc-009a59dd098f1d684",
+        "CIDR": "10.0.0.0/16",
+        "Default": false,
+        "State": "available"
+    }
+]
+[
+    {
+        "ID": "subnet-0bf9110e616e353f6",
+        "CIDR": "10.0.1.0/24",
+        "AZ": "ap-southeast-2a",
+        "PublicIP": true
+    }
+]
+[
+    {
+        "ID": "igw-0f293dd6f49b2b7b6",
+        "Attachments": [
+            {
+                "State": "available",
+                "VpcId": "vpc-009a59dd098f1d684"
+            }
+        ]
+    }
+]
+[
+    {
+        "ID": "rtb-015957e993c2f300d",
+        "Routes": [
+            {
+                "DestinationCidrBlock": "10.0.0.0/16",
+                "GatewayId": "local",
+                "Origin": "CreateRouteTable",
+                "State": "active"
+            },
+            {
+                "DestinationCidrBlock": "0.0.0.0/0",
+                "GatewayId": "igw-0f293dd6f49b2b7b6",
+                "Origin": "CreateRoute",
+                "State": "active"
+            }
+        ],
+        "Associations": [
+            {
+                "Main": false,
+                "RouteTableAssociationId": "rtbassoc-08bc521991fefe56b",
+                "RouteTableId": "rtb-015957e993c2f300d",
+                "SubnetId": "subnet-0bf9110e616e353f6",
+                "AssociationState": {
+                    "State": "associated"
+                }
+            }
+        ]
+    }
+]
+[
+    {
+        "ID": "sg-09bf4c5111ab04d9a",
+        "Rules": [
+            {
+                "IpProtocol": "tcp",
+                "FromPort": 80,
+                "ToPort": 80,
+                "UserIdGroupPairs": [],
+                "IpRanges": [
+                    {
+                        "CidrIp": "0.0.0.0/0"
+                    }
+                ],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            },
+            {
+                "IpProtocol": "tcp",
+                "FromPort": 22,
+                "ToPort": 22,
+                "UserIdGroupPairs": [],
+                "IpRanges": [
+                    {
+                        "CidrIp": "REDACTED_USER_IP/32"
+                    }
+                ],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            }
+        ]
+    }
+]
+[
+    {
+        "ID": "i-0a069085f720f56f9",
+        "Type": "t3.micro",
+        "State": "running",
+        "PublicIP": "3.25.111.159",
+        "PrivateIP": "10.0.1.4",
+        "AZ": "ap-southeast-2a",
+        "Volume": {
+            "AttachTime": "2026-12-10T12:32:25+00:00",
+            "DeleteOnTermination": true,
+            "Status": "attached",
+            "VolumeId": "vol-0c5b645c976e061b0",
+            "EbsCardIndex": 0,
+            "TrimState": "disabled"
+        },
+        "IMDS": "required"
+    }
+]
+[
+    {
+        "ID": "vol-0c5b645c976e061b0",
+        "Type": "gp3",
+        "GiB": 8,
+        "Encrypted": true,
+        "State": "in-use"
+    }
+]
+[
+    {
+        "ID": "i-0a069085f720f56f9",
+        "Instance": "ok",
+        "System": "ok"
+    }
+]
+

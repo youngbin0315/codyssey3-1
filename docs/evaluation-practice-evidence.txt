@@ -1,0 +1,121 @@
+=== EVALUATION PRACTICE (READ ONLY) ===
+Thu Dec 10 12:57:54 PM UTC 2026
+TEST 1: STS role and VPC
+arn:aws:sts::REDACTED_ACCOUNT:assumed-role/c31-lab-execution/c31-evaluation
+{
+    "CIDR": "10.0.0.0/16",
+    "Default": false,
+    "State": "available"
+}
+TEST 2: subnet, IGW, route association
+{
+    "CIDR": "10.0.1.0/24",
+    "AZ": "ap-southeast-2a",
+    "PublicIPv4": true,
+    "VPC": "vpc-009a59dd098f1d684"
+}
+[
+    {
+        "State": "available",
+        "VpcId": "vpc-009a59dd098f1d684"
+    }
+]
+{
+    "Routes": [
+        {
+            "Destination": "10.0.0.0/16",
+            "Gateway": "local",
+            "State": "active"
+        },
+        {
+            "Destination": "0.0.0.0/0",
+            "Gateway": "igw-0f293dd6f49b2b7b6",
+            "State": "active"
+        }
+    ],
+    "Associations": [
+        {
+            "Subnet": "subnet-0bf9110e616e353f6",
+            "State": "associated"
+        }
+    ]
+}
+TEST 3: ingress
+[
+  {
+    "IpProtocol": "tcp",
+    "FromPort": 80,
+    "ToPort": 80,
+    "UserIdGroupPairs": [],
+    "IpRanges": [
+      {
+        "CidrIp": "0.0.0.0/0"
+      }
+    ],
+    "Ipv6Ranges": [],
+    "PrefixListIds": []
+  },
+  {
+    "IpProtocol": "tcp",
+    "FromPort": 22,
+    "ToPort": 22,
+    "UserIdGroupPairs": [],
+    "IpRanges": [
+      {
+        "CidrIp": "REDACTED_USER_IP/32"
+      }
+    ],
+    "Ipv6Ranges": [],
+    "PrefixListIds": []
+  }
+]
+TEST 4: EC2 and EBS
+{
+    "State": "running",
+    "Type": "t3.micro",
+    "PublicIP": "3.25.111.159",
+    "PrivateIP": "10.0.1.4",
+    "VPC": "vpc-009a59dd098f1d684",
+    "Subnet": "subnet-0bf9110e616e353f6",
+    "Volume": "vol-0c5b645c976e061b0"
+}
+{
+    "Type": "gp3",
+    "GiB": 8,
+    "Encrypted": true,
+    "State": "in-use"
+}
+TEST 5: IAM policy simulation
+[
+    {
+        "Action": "ec2:DescribeVpcs",
+        "Decision": "allowed"
+    },
+    {
+        "Action": "ec2:CreateVpc",
+        "Decision": "allowed"
+    },
+    {
+        "Action": "s3:ListAllMyBuckets",
+        "Decision": "implicitDeny"
+    },
+    {
+        "Action": "rds:CreateDBInstance",
+        "Decision": "implicitDeny"
+    },
+    {
+        "Action": "iam:CreateUser",
+        "Decision": "implicitDeny"
+    }
+]
+TEST 6: reserved resources and budget
+0
+0
+{
+    "Name": "c31-zero-spend",
+    "Limit": {
+        "Amount": "0.01",
+        "Unit": "USD"
+    },
+    "TimeUnit": "MONTHLY"
+}

@@ -1,0 +1,9 @@
+# Never commit local SSH or AWS credentials
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+.aws/
+credentials

@@ -1,0 +1,33 @@
+CHECK_TIME
+Thu Dec 10 12:49:09 UTC 2026
+HOST
+ip-10-0-1-4.ap-southeast-2.compute.internal
+NGINX
+active
+LOCAL_ROOT
+200
+LOCAL_HEALTH
+HTTP/1.1 200 OK
+Server: nginx/1.30.8
+Date: Thu, 10 Dec 2026 12:49:09 GMT
+Content-Type: application/octet-stream
+Content-Length: 3
+Last-Modified: Thu, 10 Dec 2026 12:35:21 GMT
+Connection: keep-alive
+ETag: "6b1a9c89-3"
+Accept-Ranges: bytes
+
+OK
+OUTBOUND
+200
+HTTP/1.1 200 OK
+Server: nginx/1.30.8
+Date: Thu, 10 Dec 2026 12:49:10 GMT
+Content-Type: application/octet-stream
+Content-Length: 3
+Last-Modified: Thu, 10 Dec 2026 12:35:21 GMT
+Connection: keep-alive
+ETag: "6b1a9c89-3"
+Accept-Ranges: bytes
+
+OK
