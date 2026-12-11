@@ -1,0 +1,43 @@
+=== Codyssey 3-1 Cleanup Verification ===
+Region: ap-southeast-2
+Sat Dec 12 12:37:36 AM KST 2026
+
+=== 01. EC2 ===
+[]
+
+=== 02. EBS ===
+
+aws: [ERROR]: An error occurred (InvalidVolume.NotFound) when calling the DescribeVolumes operation: The volume 'vol-0c5b645c976e061b0' does not exist.
+
+=== 03. Elastic IP ===
+[]
+
+=== 04. Internet Gateway ===
+
+aws: [ERROR]: An error occurred (InvalidInternetGatewayID.NotFound) when calling the DescribeInternetGateways operation: The internetGateway ID 'igw-0f293dd6f49b2b7b6' does not exist
+
+=== 05. VPC ===
+
+aws: [ERROR]: An error occurred (InvalidVpcID.NotFound) when calling the DescribeVpcs operation: The vpc ID 'vpc-009a59dd098f1d684' does not exist
+
+=== 06. Subnet ===
+
+aws: [ERROR]: An error occurred (InvalidSubnetID.NotFound) when calling the DescribeSubnets operation: The subnet ID 'subnet-0bf9110e616e353f6' does not exist
+
+=== 07. Route Table ===
+
+aws: [ERROR]: An error occurred (InvalidRouteTableID.NotFound) when calling the DescribeRouteTables operation: The routeTable ID 'rtb-015957e993c2f300d' does not exist
+
+=== 08. Security Group ===
+
+aws: [ERROR]: An error occurred (InvalidGroup.NotFound) when calling the DescribeSecurityGroups operation: The security group 'sg-09bf4c5111ab04d9a' does not exist
+
+=== 09. Key Pair ===
+
+aws: [ERROR]: An error occurred (InvalidKeyPair.NotFound) when calling the DescribeKeyPairs operation: The key pair 'c31-web-key' does not exist
+
+=== 10. IAM Role ===
+
+aws: [ERROR]: An error occurred (NoSuchEntity) when calling the GetRole operation: The role with name c31-lab-execution cannot be found.
+
+=== Verification Finished ===
