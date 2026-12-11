@@ -1,6 +1,6 @@
 # Codyssey B3-1 — 삭제 전 실제 화면 증빙
 
-- 촬영일: 2026-12-11 KST (Sydney, ap-southeast-2)
+- 촬영일: 2026-12-11 KST (Sydney, ap-southeast-2). 기존 캡처를 브라우저 렌더링 단계에서 직접 저장한 **3360×2160 원본 PNG**로 다시 촬영·교체했다. 각 사진은 필요한 부분만 잘라내었고 확대 보간/AI 보정 없이 원래 픽셀을 보존했다. GitHub 미리보기보다 선명한 원본은 개별 사진을 열고 Download raw file을 이용하면 된다.
 - AWS 콘솔에서 기존 실습 자원의 ID 및 상태를 다시 조회했다. 외부 브라우저에서도 웹 페이지가 실제 로딩되는 것을 재확인했다.
 - 공개 저장소 제출을 위해 스크린샷의 주소 표시줄(계정 ID), 계정 식별 정보, SSH 관리자 IP 및 다른 프로젝트 자원은 잘라내거나 가렸다. 리소스 상태, 설정 및 응답은 수정하지 않았다.
 - 이전 SSH/HTTP 실제 명령 출력: [live-ssh-verification.txt](live-ssh-verification.txt). TXT는 실행 당시 기록이며 실시간 접속 화면이 아니다.
@@ -44,3 +44,4 @@
 - SSH: 실제 서버 hostname, Nginx active, Nginx 설정 검사 성공.
 - EC2 내부 GET /health: HTTP 200 OK, 본문 OK.
 - EC2 아웃바운드 GET: HTTP 200.
+
