@@ -35,3 +35,12 @@
 ![외부 웹 페이지](cleanup-evidence/10-before-http.png)
 
 > 다음 단계: 정리 결과는 실제 삭제가 확인된 이후 별도 기록한다. 생성하지 않았던 EIP는 미할당 상태를 확인하며 임의로 EIP를 생성하지 않는다.
+
+## 삭제 직전 실제 재검증 (2026-12-11 22:03 KST)
+
+최신 [외부 HTTP·SSH 실제 명령 출력](cleanup-evidence/14-before-live-check.txt)을 추가했다.
+
+- 외부 GET /health: HTTP 200 OK, 본문 OK.
+- SSH: 실제 서버 hostname, Nginx active, Nginx 설정 검사 성공.
+- EC2 내부 GET /health: HTTP 200 OK, 본문 OK.
+- EC2 아웃바운드 GET: HTTP 200.

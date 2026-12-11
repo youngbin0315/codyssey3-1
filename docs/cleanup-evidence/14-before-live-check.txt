@@ -1,0 +1,30 @@
+CHECK_TIME_KST: 2026-12-11 22:03:04 +09:00
+=== EXTERNAL GET /health ===
+HTTP/1.1 200 OK
+Server: nginx/1.30.8
+Date: Fri, 11 Dec 2026 13:03:05 GMT
+Content-Type: application/octet-stream
+Content-Length: 3
+Last-Modified: Thu, 10 Dec 2026 12:35:21 GMT
+Connection: keep-alive
+ETag: "6b1a9c89-3"
+Accept-Ranges: bytes
+
+OK
+=== SSH: server hostname, Nginx and internal HTTP ===
+ip-10-0-1-4.ap-southeast-2.compute.internal
+active
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+HTTP/1.1 200 OK
+Server: nginx/1.30.8
+Date: Fri, 11 Dec 2026 13:03:08 GMT
+Content-Type: application/octet-stream
+Content-Length: 3
+Last-Modified: Thu, 10 Dec 2026 12:35:21 GMT
+Connection: keep-alive
+ETag: "6b1a9c89-3"
+Accept-Ranges: bytes
+
+OK
+OUTBOUND: 200
